@@ -84,7 +84,7 @@ Reporto/
 | 6 | Done (docx + pdf + .m, 2 pages, explanations written by Claude, Q2 has one line per part a to g, two result rows at 4.3 in) | not started |
 | 7 | Done (docx + pdf + .m, 4 pages, explanations written by Claude from facts a peer session supplied) | not started |
 | 8 | Done (docx + pdf + .m, 4 pages, explanations written by Claude from facts a peer session supplied) | not started |
-| 9 | Done (docx + pdf + .m, 3 pages, one exercise per page, explanations written by Claude from facts a peer session supplied) | Done (docx + pdf + .m, 3 pages, explanations by Claude from peer facts) |
+| 9 | Rebuilt 15 Dec 2026 from the lecturer's script (only settings edited, .m is the lecturer's file with maskSize = 15; old own-code build in `Owner/Lab 9/old build (own code)/`). Docx + pdf, 3 pages, one exercise per page, Ex2 result row has 2 cells (part 1 and part 2), explanations written by Claude | Done (docx + pdf + .m, 3 pages, explanations by Claude from peer facts) |
 | 10+ | Waiting for the handout and screenshots | Same |
 
 Adli (`Adli/Lab N/`): Lab 2, Lab 3 and Lab 5 done (docx + pdf + .m, with brief explanations; Lab 5 explanations from peer facts). Lab 1 and Lab 4 not started.
