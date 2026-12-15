@@ -11,7 +11,7 @@ The report format, fonts, folder names and file names come from those files. Thi
 
 ## 0. Find the profile and the lab
 
-- Default profile is **Owner** unless the user names another ("friend", "adli"). Owner files go in `Lab N/`, Friend in `Friend/Lab N/`, Adli in `Adli/Lab N/`.
+- Default profile is **Owner** unless the user names another ("friend", "adli"). Owner files go in `Owner/Lab N/`, Friend in `Friend/Lab N/`, Adli in `Adli/Lab N/`.
 - The handout is a PDF called `LAB LESSON <NUMBER>.pdf` (for example `LAB LESSON FIVE.pdf`), usually in `~/Downloads`. Some handouts are `.docx`.
 
 ## 1. Read the handout
@@ -85,7 +85,7 @@ sips --cropToHeightWidth <height> <width> --cropOffset <y> <x> "<file>.png"
 Check each crop by opening it. A crop that cuts off the left or right edge of the code or a title is wrong. Redo it.
 
 Put the files here, for the profile in use:
-- Owner: `Lab N/Screenshots/` with `q1 command.png` and `q1 result.png`.
+- Owner: `Owner/Lab N/Screenshots/` with `q1 command.png` and `q1 result.png`.
 - Friend: `Friend/Lab N/Screenshots/` with `q1 code.png` and `q1 result.png`.
 - Adli: `Adli/Lab N/Screenshots/` with `q1 code.png` and `q1 result.png`. If there are several results, use `q1 result image.png` and `q1 result info.png` as in `adli.md`.
 

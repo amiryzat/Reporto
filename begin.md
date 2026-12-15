@@ -7,7 +7,7 @@ This folder generates MATLAB lab reports (`.docx`, then `.pdf`) for CSC566: Imag
 
 | Format | Rules file | Trigger | Student |
 |---|---|---|---|
-| Owner's report | `claude.md` | "begin" or "Lab N next" | MOHAMAD AMIR IZZAT BIN ROSDI, ID 2025394889 |
+| Owner's report (labs in `Owner/`) | `claude.md` | "begin" or "Lab N next" | MOHAMAD AMIR IZZAT BIN ROSDI, ID 2025394889 |
 | Friend's report | `friend.md` | "begin friend" | NURIN SYAFA IRDINA BINTI ROSIDI, ID 2025136601 |
 | Adli's report | `adli.md` | "begin adli" | MUHAMMAD ADLI FADHLAN BIN AZAME, class CDCS2306B, ID 2025180775 |
 
@@ -34,21 +34,21 @@ Reporto/
   Lab Adli reference.docx        Adli format reference (read only, Adli's Lab 1)
   Reference/
     Matlab report references.docx  owner format reference (read only)
-  Lab 1/   LAB LESSON ONE.pdf, Lab1 MATLAB Report.docx, Lab1_2025394889_MOHAMAD_AMIR_IZZAT_BIN_ROSDI.pdf
+  Owner/Lab 1/   LAB LESSON ONE.pdf, Lab1 MATLAB Report.docx, Lab1_2025394889_MOHAMAD_AMIR_IZZAT_BIN_ROSDI.pdf
            Images/ (balloons.png, balloons gray.png)
            Screenshots/ (5 files, still named "Screenshot 2026-10-11 ...", never renamed)
            no .m file (never supplied)
-  Lab 2/   LAB LESSON TWO.pdf, Lab2 MATLAB Report.docx, Lab2_2025394889_..._ROSDI.pdf, Lab2_2025394889_..._ROSDI.m
+  Owner/Lab 2/   LAB LESSON TWO.pdf, Lab2 MATLAB Report.docx, Lab2_2025394889_..._ROSDI.pdf, Lab2_2025394889_..._ROSDI.m
            Images/ (trees doubled 16bit.png)
            Screenshots/ (q1 command, q1 result, q2 command, q2 result count, q2 result marked,
                          q3 command, q3 result, q3 result workspace)
-  Lab 3/   LAB LESSON THREE.pdf, Lab3 MATLAB Report.docx, Lab3_2025394889_..._ROSDI.pdf, Lab3_2025394889_..._ROSDI.m
+  Owner/Lab 3/   LAB LESSON THREE.pdf, Lab3 MATLAB Report.docx, Lab3_2025394889_..._ROSDI.pdf, Lab3_2025394889_..._ROSDI.m
            Images/ (empty)
            Screenshots/ (q1..q3 command, q1..q3 result)
-  Lab 6/   LAB LESSON SIX.pdf, Lab6 MATLAB Report.docx, Lab6_2025394889_..._ROSDI.pdf, Lab6_2025394889_..._ROSDI.m
+  Owner/Lab 6/   LAB LESSON SIX.pdf, Lab6 MATLAB Report.docx, Lab6_2025394889_..._ROSDI.pdf, Lab6_2025394889_..._ROSDI.m
            Images/ (Skeleton.tif; moon.tif is built into MATLAB)
            Screenshots/ (q1 command, q1 result, q2 command, q2 result part 1, q2 result part 2)
-  Lab 9/   CSC566 Lab Lesson - Full-Colour Image Processing.pdf, Lab9 MATLAB Report.docx, Lab9_2025394889_..._ROSDI.pdf, .m,
+  Owner/Lab 9/   CSC566 Lab Lesson - Full-Colour Image Processing.pdf, Lab9 MATLAB Report.docx, Lab9_2025394889_..._ROSDI.pdf, .m,
            csc566_rgb_spatial_masks_lab.m (lecturer's script)
            Images/ (empty; peppers.png is built into MATLAB)
            Screenshots/ (q1..q3 command, q1..q3 result)
@@ -109,7 +109,7 @@ Known open items: Lab 2 owner Exercise 2 text says leaves are "in the river" but
 - Final report to the user: 3 lines or fewer (file, page count, what needs attention). The user has ponytail mode on: terse, no recaps.
 
 ## Workflow for a new lab (either format)
-1. Create `Lab N/` (or `Friend/Lab N/`) with `Images/` and `Screenshots/`. Copy or place the handout PDF inside.
+1. Create `Owner/Lab N/` (or `Friend/Lab N/`) with `Images/` and `Screenshots/`. Copy or place the handout PDF inside.
 2. Look at every loose screenshot, match to questions by content and order, rename (`q1 command`, `q1 result`, or `q1 code` for the friend), move into `Screenshots/`. Saved image outputs go to `Images/`.
 3. Read the handout PDF with pymupdf for the exact question text and lab number.
 4. Build the docx with python-docx following the matching rules file.
@@ -134,7 +134,7 @@ When a lab is finished, a rule is added to `claude.md` or `friend.md`, or the tr
 - Lab 7 is Point, Line and Edge Detection, using `LABLESSON NINE.pdf`.
 - Lab 8 is Thresholding, using `LAB LESSON TEN.pdf`.
 - Use Lab 7 and Lab 8 in report headings, folders and final filenames, regardless of the lesson number printed in the PDFs.
-- Owner folders hold Images/ and Screenshots/. Lab 7 point image is `Images/Point_Test_Lab7.tif` (handout calls it Point_Test.tif). Wirebond is `Images/Wirebond.png`. Lab 8 uses `Images/bacteria.tiff`. spine.tif and rice.png are built into MATLAB. Screenshots are `Lab 7/Screenshots/q1..q4 command|result.png` and `Lab 8/Screenshots/q1..q4 command|result.png`; `Lab 7/Screenshots/codex draft/` is ignored.
+- Owner folders hold Images/ and Screenshots/. Lab 7 point image is `Images/Point_Test_Lab7.tif` (handout calls it Point_Test.tif). Wirebond is `Images/Wirebond.png`. Lab 8 uses `Images/bacteria.tiff`. spine.tif and rice.png are built into MATLAB. Screenshots are `Owner/Lab 7/Screenshots/q1..q4 command|result.png` and `Owner/Lab 8/Screenshots/q1..q4 command|result.png`; `Owner/Lab 7/Screenshots/codex draft/` is ignored.
 - Required images not yet found locally or in the active MATLAB Online path: Wirebond.tif, Building.tif, bacteria.tif. MATLAB Online has spine.tif and rice.png.
-- Owner Labs 7 and 8 are built: `Lab 7/` and `Lab 8/` each hold `Lab7 MATLAB Report.docx` / `Lab8 MATLAB Report.docx`, the `_2025394889_` PDF and the `.m`. Lab 7 Exercise 4 keeps the handout wording "Exercises (1 – 4)" (means 1 to 3). UFuture is at the student login screen; attendance has not been checked in.
+- Owner Labs 7 and 8 are built: `Owner/Lab 7/` and `Owner/Lab 8/` each hold `Lab7 MATLAB Report.docx` / `Lab8 MATLAB Report.docx`, the `_2025394889_` PDF and the `.m`. Lab 7 Exercise 4 keeps the handout wording "Exercises (1 – 4)" (means 1 to 3). UFuture is at the student login screen; attendance has not been checked in.
 - Handout issues to interpret explicitly: Lab 7 Exercise 4 says repeat Exercises (1–4), apparently referring to 1–3; edge() detects boundaries rather than an equivalent isolated-point detector. Lab 8 adaptive example has a p41 typo where p4 is intended.

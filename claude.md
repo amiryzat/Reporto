@@ -5,7 +5,7 @@ There are three report profiles. Everything in this file below this section is t
 
 | Profile | Say | Full rules (read the whole file when active) | Student | Folder | Final PDF and .m name |
 |---|---|---|---|---|---|
-| Owner | "begin", "owner", "my profile" | this file | MOHAMAD AMIR IZZAT BIN ROSDI, 2025394889, CDCS230 6B | `Lab N/` | `Lab<N>_2025394889_MOHAMAD_AMIR_IZZAT_BIN_ROSDI` |
+| Owner | "begin", "owner", "my profile" | this file | MOHAMAD AMIR IZZAT BIN ROSDI, 2025394889, CDCS230 6B | `Owner/Lab N/` | `Lab<N>_2025394889_MOHAMAD_AMIR_IZZAT_BIN_ROSDI` |
 | Friend | "begin friend", "friend profile" | `friend.md` | NURIN SYAFA IRDINA BINTI ROSIDI, 2025136601, CDCS230 6B | `Friend/Lab N/` | `Lab<N>_2025136601_NURIN_SYAFA_IRDINA_BINTI_ROSIDI` |
 | Adli | "begin adli", "adli profile" | `adli.md` | MUHAMMAD ADLI FADHLAN BIN AZAME, 2025180775, CDCS2306B | `Adli/Lab N/` | `Lab<N>_2025180775_MUHAMMAD_ADLI_FADHLAN_BIN_AZAME` |
 
@@ -18,7 +18,7 @@ Writing style of each profile:
 
 Shared across all profiles:
 - Questions and marks come from the lab PDF. Never invent or recreate a screenshot.
-- Loose screenshots in the project root are the active profile's new images: look at each, match to questions, rename by question, move into that profile's `Lab N/Screenshots/`.
+- Loose screenshots in the project root are the active profile's new images: look at each, match to questions, rename by question, move into that profile's `Lab N/Screenshots/` (Owner: `Owner/Lab N/Screenshots/`).
 - Never regenerate a finished docx (the user hand-edits them). Back up, then change in place. Never edit the reference docx files.
 - Final PDF is exported through Word and every page checked. Both the PDF and the `.m` (compiled verbatim from the code screenshots, `%% Question N` sections) live in the lab folder, underscores kept.
 - No em dashes. Report back in 3 lines or fewer.
@@ -88,17 +88,17 @@ Do NOT add a Lab Questions section, an introduction, a conclusion or any extra s
 - Report back in 3 lines or fewer: the file name, the page count, and anything that needs my attention (for example the course code or name/ID/class to confirm).
 
 ## Folder layout (added later, overrides the paths above)
-- Every lab gets its own folder (e.g. `Lab 1/`) containing `Images/` and `Screenshots/` subfolders. When creating a new lab folder, always create both.
+- Every lab gets its own folder (e.g. `Owner/Lab 1/`) containing `Images/` and `Screenshots/` subfolders. When creating a new lab folder, always create both.
 - `Matlab report references.docx` lives in `Reference/`. It is the MATLAB report reference: follow it for the writing and layout of every lab report.
-- Lab 1 files now live in `Lab 1/`: balloons images in `Lab 1/Images/`, output screenshots in `Lab 1/Screenshots/`.
+- Lab 1 files now live in `Owner/Lab 1/`: balloons images in `Owner/Lab 1/Images/`, output screenshots in `Owner/Lab 1/Screenshots/`.
 
 ## Multiple result images (applies to every lab, added after Lab 2)
 - Every result image gets its own table cell. Never stack several images inside one cell.
 - Two result images: put them side by side in the Result row (one image in the left cell, the other in a new cell on its right). Size each image to fit its cell so nothing is cluttered or hard to preview.
 - More than two: add another column, or add another row below. One image per cell.
-- Copy the structure of `Lab 2/Lab2 MATLAB Report.docx` (Exercises 2 and 3): full-width Command rows (`gridSpan=2`), then a Result row split into two cells.
+- Copy the structure of `Owner/Lab 2/Lab2 MATLAB Report.docx` (Exercises 2 and 3): full-width Command rows (`gridSpan=2`), then a Result row split into two cells.
 
 ## Output file names (applies to every lab)
 - The final PDF and the MATLAB script (.m) are named `Lab<N>_2025394889_MOHAMAD_AMIR_IZZAT_BIN_ROSDI` with the `.pdf` or `.m` extension, where N is the lab number from the lab PDF (e.g. `Lab2_2025394889_MOHAMAD_AMIR_IZZAT_BIN_ROSDI.pdf`).
-- Both files live in the lab's own folder (`Lab 2/`, `Lab 3/`). This format keeps its underscores. The earlier "no underscores" renaming only applied to the other files.
+- Both files live in the lab's own folder (`Owner/Lab 2/`, `Owner/Lab 3/`). This format keeps its underscores. The earlier "no underscores" renaming only applied to the other files.
 - The .docx keeps its current name (`Lab<N> MATLAB Report.docx`).
