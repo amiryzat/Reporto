@@ -48,6 +48,10 @@ Reporto/
   Lab 6/   LAB LESSON SIX.pdf, Lab6 MATLAB Report.docx, Lab6_2025394889_..._ROSDI.pdf, Lab6_2025394889_..._ROSDI.m
            Images/ (Skeleton.tif; moon.tif is built into MATLAB)
            Screenshots/ (q1 command, q1 result, q2 command, q2 result part 1, q2 result part 2)
+  Lab 9/   CSC566 Lab Lesson - Full-Colour Image Processing.pdf, Lab9 MATLAB Report.docx, Lab9_2025394889_..._ROSDI.pdf, .m,
+           csc566_rgb_spatial_masks_lab.m (lecturer's script)
+           Images/ (empty; peppers.png is built into MATLAB)
+           Screenshots/ (q1..q3 command, q1..q3 result)
   Adli/
     Lab 2/ LAB LESSON TWO.pdf, Lab2 MATLAB Report.docx, Lab2_2025180775_MUHAMMAD_ADLI_FADHLAN_BIN_AZAME.pdf, .m
            Images/ (empty)
@@ -56,6 +60,9 @@ Reporto/
            Images/ (empty)
            Screenshots/ (q1..q3 code, q1..q3 result)
   Friend/
+    Lab 9/ handout pdf, Lab9 MATLAB Report.docx, Lab9_2025136601_..._ROSIDI.pdf, .m, lecturer's .m
+           Images/ (empty)
+           Screenshots/ (q1..q3 code, q1..q3 result)
     Lab 2/ LAB LESSON TWO.pdf, Lab2 MATLAB Report.docx, Lab2_2025136601_NURIN_SYAFA_IRDINA_BINTI_ROSIDI.pdf
            Images/ (trees doubled 16bit.png)
            Screenshots/ (q1..q3 code, q1..q3 result)
@@ -77,7 +84,8 @@ Reporto/
 | 6 | Done (docx + pdf + .m, 2 pages, explanations written by Claude, Q2 has one line per part a to g, two result rows at 4.3 in) | not started |
 | 7 | Done (docx + pdf + .m, 4 pages, explanations written by Claude from facts a peer session supplied) | not started |
 | 8 | Done (docx + pdf + .m, 4 pages, explanations written by Claude from facts a peer session supplied) | not started |
-| 9+ | Waiting for the handout and screenshots | Same |
+| 9 | Done (docx + pdf + .m, 3 pages, one exercise per page, explanations written by Claude from facts a peer session supplied) | Done (docx + pdf + .m, 3 pages, explanations by Claude from peer facts) |
+| 10+ | Waiting for the handout and screenshots | Same |
 
 Adli (`Adli/Lab N/`): Lab 2, Lab 3 and Lab 5 done (docx + pdf + .m, with brief explanations; Lab 5 explanations from peer facts). Lab 1 and Lab 4 not started.
 
