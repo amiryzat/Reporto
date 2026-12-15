@@ -1,5 +1,4 @@
 %% Question 1
-% Q1: RGB vector and grayscale value on both sides of the boundary
 rgb = zeros(240, 320, 3);
 rgb(:, 1:160, 1) = 0.90;
 rgb(:, 161:end, 2) = 0.46;
@@ -11,7 +10,6 @@ figure, subplot(1,2,1), imshow(rgb), title('Original RGB');
 subplot(1,2,2), imshow(gray), title('Original grayscale');
 
 %% Question 2
-% Q2: 3x3 and 15x15 averaging masks on RGB and grayscale
 fprintf('Original: RGB = [%.4f %.4f %.4f], gray = %.4f\n', rgb(100,160,:), gray(100,160));
 figure, subplot(2,3,1), imshow(rgb), title('RGB original');
 subplot(2,3,4), imshow(gray), title('Gray original');
@@ -30,7 +28,6 @@ end
 set(findobj(gcf,'type','axes'), 'XLim', [140.5 180.5], 'YLim', [80.5 120.5]);
 
 %% Question 3
-% Q3: filtering all channels versus the red channel only
 P = im2double(imread('peppers.png'));
 n = 15; mask = ones(n)/n^2; r = floor(n/2);
 rows = min(max((1-r):(size(P,1)+r), 1), size(P,1));
