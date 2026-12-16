@@ -1,37 +1,109 @@
-%% Q1
-red = [0.90*ones(240,160) zeros(240,160)];
-green = [zeros(240,160) 0.46*ones(240,160)];
-test = cat(3, red, green, zeros(240,320));
-gray = 0.299*red + 0.587*green;
-col = [145; 175];
-values = [col squeeze(test(100,col,:)) gray(100,col)'];
-disp(array2table(values, 'VariableNames', {'Column','R','G','B','Gray'}))
-figure, montage({test, repmat(gray,[1 1 3])}, 'BorderSize', 10, 'BackgroundColor', 'w')
-title('RGB (left) and grayscale (right)')
 
-% Q2: 
-fprintf('original RGB: %.4f %.4f %.4f  gray: %.4f\n', test(100,160,:), gray(100,160))
-sizes = [3 15];
-figure
-for k = 1:2
-    n = sizes(k); h = fspecial('average', n);
-    C = imfilter(test, h, 'replicate');
-    G = imfilter(gray, h, 'replicate');
-    fprintf('n = %2d  RGB: %.4f %.4f %.4f  gray: %.4f\n', n, C(100,160,:), G(100,160))
-    subplot(2,2,k), imshow(C(81:120,141:180,:)), title(sprintf('RGB %dx%d', n, n))
-    subplot(2,2,k+2), imshow(G(81:120,141:180)), title(sprintf('Grayscale %dx%d', n, n))
+%% 1. Read an RGB pixel vector (20 minutes)
+
+imageChoice = 'photo';             % 'photo' or 'test'
+row = 200;
+column = 250;                      % Try 145 and 175 in the test image
+
+if strcmp(imageChoice, 'photo') && exist('peppers.png', 'file') == 2
+    rgb = double(imread('peppers.png')) / 255;
+    imageLabel = 'peppers.png';
+else
+    % The two halves have almost equal weighted grayscale values.
+    rgb = zeros(240, 320, 3);
+    rgb(:, 1:160, 1) = 0.90;
+    rgb(:, 161:end, 2) = 0.46;
+    imageLabel = 'two-color test image';
 end
 
-% Q3
-P = im2double(imread('peppers.png'));
-h = fspecial('average', 11);
-whole = imfilter(P, h, 'replicate');
-byPlane = P;
-for k = 1:3
-    byPlane(:,:,k) = imfilter(P(:,:,k), h, 'replicate');
+red = rgb(:, :, 1);
+green = rgb(:, :, 2);
+blue = rgb(:, :, 3);
+gray = 0.299 * red + 0.587 * green + 0.114 * blue;
+[height, width, ~] = size(rgb);
+assert(row >= 1 && row <= height && column >= 1 && column <= width, ...
+    'Choose a row and column inside the image.');
+
+pixel = reshape(rgb(row, column, :), 3, 1);
+fprintf('\n%s | row %d, column %d\n', imageLabel, row, column);
+fprintf('RGB vector: [%.4f; %.4f; %.4f]\n', pixel(1), pixel(2), pixel(3));
+fprintf('Grayscale value: %.4f\n', gray(row, column));
+
+%% 2. Apply the same spatial mask to grayscale and RGB (35 minutes)
+% Compare mask sizes 3 and 15. Keep the pixel coordinates the same, near
+% an edge. Record the filtered RGB vector for each size and describe what
+% changes at the edge. For the test image, inspect column 160.
+% The mask averages a square neighborhood. At the image borders, the
+% nearest edge pixel is repeated to keep the output the same size.
+
+maskSize = 11;                       % Try 15 for the second run
+assert(maskSize >= 1 && mod(maskSize, 2) == 1, ...
+    'Choose a positive odd mask size.');
+mask = ones(maskSize, maskSize) / maskSize^2;
+radius = floor(maskSize / 2);
+rows = min(max((1 - radius):(height + radius), 1), height);
+columns = min(max((1 - radius):(width + radius), 1), width);
+
+graySmoothed = conv2(gray(rows, columns), mask, 'valid');
+rgbSmoothed = convn(rgb(rows, columns, :), mask, 'valid');
+
+filteredPixel = reshape(rgbSmoothed(row, column, :), 3, 1);
+fprintf('%d-by-%d mask\n', maskSize, maskSize);
+fprintf('Filtered RGB: [%.4f; %.4f; %.4f]\n', ...
+    filteredPixel(1), filteredPixel(2), filteredPixel(3));
+fprintf('Filtered grayscale value: %.4f\n', graySmoothed(row, column));
+
+figure(1);
+clf;
+subplot(2, 2, 1);
+showLabImage(rgb, ['Original RGB | ' imageLabel]);
+hold on;
+plot(column, row, 'w+', 'MarkerSize', 12, 'LineWidth', 1.5);
+hold off;
+subplot(2, 2, 2);
+showLabImage(rgbSmoothed, sprintf('RGB averaged | %d x %d', maskSize, maskSize));
+subplot(2, 2, 3);
+showLabImage(gray, 'Original grayscale');
+subplot(2, 2, 4);
+showLabImage(graySmoothed, 'Grayscale averaged');
+
+%% 3. Compare two ways of filtering the RGB image (35 minutes)
+
+redSmoothed = conv2(red(rows, columns), mask, 'valid');
+greenSmoothed = conv2(green(rows, columns), mask, 'valid');
+blueSmoothed = conv2(blue(rows, columns), mask, 'valid');
+rgbFromPlanes = cat(3, redSmoothed, greenSmoothed, blueSmoothed);
+redOnly = cat(3, redSmoothed, green, blue);
+maxDifference = max(abs(rgbSmoothed(:) - rgbFromPlanes(:)));
+fprintf('Maximum difference, whole RGB vs. separate planes: %.3g\n', maxDifference);
+
+figure(2);
+clf;
+subplot(1, 3, 1);
+showLabImage(rgb, 'Original RGB');
+subplot(1, 3, 2);
+showLabImage(rgbFromPlanes, 'All three channels averaged');
+subplot(1, 3, 3);
+showLabImage(redOnly, 'Red channel averaged');
+
+%% 4. Submit your evidence (30 minutes)
+% Submit your edited script and two labelled figures. Use Figure 1 with
+% the test image and Figure 2 with the photo, or use the test image for
+% both figures if peppers.png is unavailable. Include a short response:
+%   1. Record the RGB and grayscale values for one pixel on each side of
+%      the test boundary. Explain why that boundary looks different in RGB
+%      and grayscale.
+%   2. At row 100, column 160 of the test image, compare the original RGB
+%      vector with the results from the 3-by-3 and 15-by-15 masks.
+%   3. Report the maximum difference between the two all-channel
+%      implementations. Explain why it should be close to zero, then
+%      describe one visible effect of averaging the red channel alone.
+
+function showLabImage(values, caption)
+    if ismatrix(values)
+        values = repmat(values, [1, 1, 3]);
+    end
+    image(min(max(values, 0), 1));
+    axis image off;
+    title(caption, 'Interpreter', 'none');
 end
-fprintf('max difference = %g\n', max(abs(whole - byPlane), [], 'all'))
-redOnly = P;
-redOnly(:,:,1) = byPlane(:,:,1);
-figure, montage({whole, redOnly}, 'BorderSize', 10, 'BackgroundColor', 'w')
-title('All channels filtered (left) and red only (right)')
